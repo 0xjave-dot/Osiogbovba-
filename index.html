@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Home — Intelligent Resume Parser{% endblock %}
+{% block content %}
+
+<section class="text-center py-5 mb-2">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <span class="badge bg-accent-custom px-3 py-2 mb-3 fs-6">
+        <i class="bi bi-stars me-1"></i>AI-Powered Resume Analysis
+      </span>
+      <h1 class="display-4 fw-bold text-primary-dark mb-3">Intelligent Resume Parser</h1>
+      <p class="lead text-muted mb-2">
+        An AI system that reads resumes, extracts skills, scores candidates,<br>
+        and matches them to jobs — powered by Cohere &amp; Hugging Face.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4 justify-content-center mb-5">
+  <div class="col-md-5">
+    <div class="card border-0 shadow-lg h-100" style="border-top: 5px solid #1B5E20 !important; border-radius:20px !important;">
+      <div class="card-body p-5 text-center">
+        <div class="mb-4" style="background:#E8F5E9; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto;">
+          <i class="bi bi-person-workspace fs-1 text-primary-dark"></i>
+        </div>
+        <h3 class="fw-bold text-primary-dark mb-2">I'm a Candidate</h3>
+        <p class="text-muted mb-4">Upload your resume and let our AI extract your skills, score your profile, and match you with the right job openings.</p>
+        <ul class="list-unstyled text-start mb-4 small">
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Upload PDF or DOCX resume</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Get an AI resume score out of 100</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>See your skill match against job roles</li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i>Download your full analysis report</li>
+        </ul>
+        <div class="d-grid gap-2">
+          <a href="{{ url_for('auth.register') }}?role=candidate" class="btn btn-primary-custom btn-lg">
+            <i class="bi bi-rocket-takeoff me-2"></i>Get Started as Candidate
+          </a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary-custom">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Candidate Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card border-0 shadow-lg h-100" style="border-top: 5px solid #E64A19 !important; border-radius:20px !important;">
+      <div class="card-body p-5 text-center">
+        <div class="mb-4" style="background:#FBE9E7; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto;">
+          <i class="bi bi-briefcase-fill fs-1 text-accent-dark"></i>
+        </div>
+        <h3 class="fw-bold text-accent-dark mb-2">I'm an HR Executive</h3>
+        <p class="text-muted mb-4">Access the recruiter dashboard to review all submitted resumes, compare candidates, and see AI-generated rankings.</p>
+        <ul class="list-unstyled text-start mb-4 small">
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-accent-dark me-2"></i>View all candidate submissions</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-accent-dark me-2"></i>See AI scores &amp; skill rankings</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-accent-dark me-2"></i>Create and manage job postings</li>
+          <li><i class="bi bi-check-circle-fill text-accent-dark me-2"></i>Download individual candidate reports</li>
+        </ul>
+        <div class="d-grid gap-2">
+          <a href="{{ url_for('auth.register') }}?role=admin" class="btn btn-accent-custom btn-lg">
+            <i class="bi bi-person-badge me-2"></i>Register as HR Executive
+          </a>
+          <a href="{{ url_for('auth.login') }}" class="btn" style="border: 2px solid #E64A19; color:#E64A19; font-weight:600; border-radius:8px;">
+            <i class="bi bi-box-arrow-in-right me-1"></i>HR Executive Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm p-4 mb-2" style="background:#F7F8FA;">
+  <h5 class="fw-bold text-primary-dark text-center mb-4"><i class="bi bi-cpu me-2"></i>Powered By</h5>
+  <div class="row g-3 justify-content-center">
+    <div class="col-6 col-md-3">
+      <div class="text-center p-3 rounded-3 bg-white shadow-sm">
+        <i class="bi bi-braces fs-2 text-accent-dark d-block mb-1"></i>
+        <strong class="d-block">Cohere</strong><small class="text-muted">AI Scoring</small>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="text-center p-3 rounded-3 bg-white shadow-sm">
+        <i class="bi bi-robot fs-2 text-primary-dark d-block mb-1"></i>
+        <strong class="d-block">Hugging Face</strong><small class="text-muted">NER Pipeline</small>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="text-center p-3 rounded-3 bg-white shadow-sm">
+        <i class="bi bi-box-seam fs-2 text-success d-block mb-1"></i>
+        <strong class="d-block">Flask</strong><small class="text-muted">Web Framework</small>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="text-center p-3 rounded-3 bg-white shadow-sm">
+        <i class="bi bi-database fs-2 text-info d-block mb-1"></i>
+        <strong class="d-block">SQLite</strong><small class="text-muted">Database</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

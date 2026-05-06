@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Analysis Result — Intelligent Resume Parser{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+  <div>
+    <h2 class="fw-bold text-primary-dark mb-1"><i class="bi bi-file-earmark-bar-graph me-2"></i>Resume Analysis</h2>
+    <p class="text-muted mb-0">{{ submission.original_filename }}</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('candidate.dashboard') }}" class="btn btn-outline-secondary">
+      <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+    <a href="{{ url_for('candidate.download_result', submission_id=submission.id) }}" class="btn btn-accent-custom">
+      <i class="bi bi-download me-1"></i>Download PDF Report
+    </a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="result-stat-card card border-0 shadow-sm text-center p-4" style="border-left: 4px solid var(--primary-dark) !important;">
+      <div class="fw-bold display-5 text-primary-dark">{{ (submission.resume_score or 0) | int }}</div>
+      <div class="text-muted">/ 100 Resume Score</div>
+      <div class="progress mt-2" style="height:8px;">
+        <div class="progress-bar bg-primary-custom" style="width: {{ submission.resume_score or 0 }}%;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="result-stat-card card border-0 shadow-sm text-center p-4" style="border-left: 4px solid var(--accent) !important;">
+      <div class="fw-bold display-5 text-accent-dark">{{ "%.0f"|format(submission.skill_match_percentage or 0) }}%</div>
+      <div class="text-muted">Skill Match</div>
+      <div class="progress mt-2" style="height:8px;">
+        <div class="progress-bar bg-accent-custom" style="width: {{ submission.skill_match_percentage or 0 }}%;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="result-stat-card card border-0 shadow-sm text-center p-4" style="border-left: 4px solid #7B1FA2 !important;">
+      <div class="fw-bold fs-3 mt-2" style="color:#7B1FA2;">{{ submission.candidate_status }}</div>
+      <div class="text-muted">Qualification Status</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100 p-4">
+      <h6 class="fw-bold text-primary-dark mb-3"><i class="bi bi-person-badge me-2"></i>Candidate Details</h6>
+      <table class="table table-borderless table-sm">
+        <tr><td class="text-muted">Name</td><td class="fw-semibold">{{ submission.parsed_name or user.username }}</td></tr>
+        <tr><td class="text-muted">Email</td><td class="fw-semibold">{{ submission.parsed_email or user.email }}</td></tr>
+        <tr><td class="text-muted">Phone</td><td class="fw-semibold">{{ submission.parsed_phone or 'Not detected' }}</td></tr>
+        <tr><td class="text-muted">Submitted</td><td class="fw-semibold">{{ submission.created_at.strftime('%B %d, %Y') }}</td></tr>
+      </table>
+
+      {% if parsed.skills %}
+      <h6 class="fw-bold text-primary-dark mb-2 mt-3"><i class="bi bi-tools me-2"></i>Skills</h6>
+      <div class="d-flex flex-wrap gap-2">
+        {% for skill in parsed.skills %}
+          <span class="badge skill-badge">{{ skill }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100 p-4">
+      {% if submission.work_experience_summary %}
+      <h6 class="fw-bold text-primary-dark mb-2"><i class="bi bi-briefcase me-2"></i>Work Experience</h6>
+      <p class="text-dark">{{ submission.work_experience_summary }}</p>
+      {% endif %}
+
+      {% if parsed.education %}
+      <h6 class="fw-bold text-primary-dark mb-2 mt-3"><i class="bi bi-mortarboard me-2"></i>Education</h6>
+      <ul class="list-unstyled">
+        {% for edu in parsed.education %}
+          <li class="mb-1"><i class="bi bi-check2-circle text-success me-1"></i>{{ edu }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if parsed.certifications %}
+      <h6 class="fw-bold text-primary-dark mb-2 mt-3"><i class="bi bi-patch-check me-2"></i>Certifications</h6>
+      <ul class="list-unstyled">
+        {% for cert in parsed.certifications %}
+          <li class="mb-1"><i class="bi bi-award text-accent-dark me-1"></i>{{ cert }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if parsed.recommended_jobs %}
+<div class="card border-0 shadow-sm p-4 mt-4">
+  <h6 class="fw-bold text-primary-dark mb-3"><i class="bi bi-lightbulb me-2"></i>Recommended Jobs</h6>
+  <div class="row g-3">
+    {% for rec in parsed.recommended_jobs %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card border h-100 p-3">
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="fw-bold">{{ rec.title }}</div>
+            <span class="badge bg-{{ 'success' if rec.match >= 70 else 'warning' if rec.match >= 40 else 'secondary' }}">
+              {{ "%.1f"|format(rec.match) }}%
+            </span>
+          </div>
+          <div class="progress mt-2" style="height:6px;">
+            <div class="progress-bar bg-{{ 'success' if rec.match >= 70 else 'warning' if rec.match >= 40 else 'secondary' }}"
+                 style="width: {{ rec.match }}%;"></div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Login — Intelligent Resume Parser{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="auth-card card border-0 shadow-lg p-4">
+      <div class="text-center mb-4">
+        <div class="auth-icon mb-3">
+          <i class="bi bi-shield-lock-fill fs-1 text-primary-dark"></i>
+        </div>
+        <h3 class="fw-bold text-primary-dark">Welcome Back</h3>
+        <p class="text-muted">Sign in as a Candidate or HR Executive</p>
+      </div>
+
+      <form method="POST" action="{{ url_for('auth.login') }}">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" name="username" class="form-control" placeholder="Enter your username" required/>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" name="password" id="loginPwd" class="form-control" placeholder="Enter your password" required/>
+            <button class="btn btn-outline-secondary" type="button" onclick="togglePwd()">
+              <i class="bi bi-eye" id="eyeIconL"></i>
+            </button>
+          </div>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary-custom btn-lg">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+          </button>
+        </div>
+      </form>
+
+      <div class="row g-2 mt-3">
+        <div class="col-6">
+          <div class="p-2 rounded-3 text-center" style="background:#E8F5E9; font-size:0.8rem;">
+            <i class="bi bi-person-workspace text-primary-dark me-1"></i>
+            <span class="text-primary-dark fw-semibold">Candidate</span><br>
+            <span class="text-muted">Upload &amp; analyse resume</span>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p-2 rounded-3 text-center" style="background:#FBE9E7; font-size:0.8rem;">
+            <i class="bi bi-briefcase-fill text-accent-dark me-1"></i>
+            <span class="text-accent-dark fw-semibold">HR Executive</span><br>
+            <span class="text-muted">Review all candidates</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4"/>
+      <p class="text-center mb-0 text-muted">
+        Don't have an account?
+        <a href="{{ url_for('auth.register') }}" class="text-primary-dark fw-semibold">Register here</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePwd() {
+  const f = document.getElementById('loginPwd');
+  const i = document.getElementById('eyeIconL');
+  f.type = f.type === 'password' ? 'text' : 'password';
+  i.className = f.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+}
+</script>
+{% endblock %}

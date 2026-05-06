@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Register — Intelligent Resume Parser{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="auth-card card border-0 shadow-lg p-4">
+      <div class="text-center mb-4">
+        <i class="bi bi-person-plus-fill fs-1 text-primary-dark"></i>
+        <h3 class="fw-bold text-primary-dark mt-2">Create Account</h3>
+        <p class="text-muted">Select your role to get started</p>
+      </div>
+
+      <form method="POST" action="{{ url_for('auth.register') }}">
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <label class="role-label w-100 h-100" style="cursor:pointer;">
+              <input type="radio" name="role" value="candidate" id="roleCandidate" class="d-none role-radio" checked/>
+              <div class="card border-2 p-3 text-center h-100 role-card-opt" id="cardCandidate"
+                   style="border-color:#C8E6C9 !important; border-radius:14px !important; background:#E8F5E9; transition:all .2s;">
+                <i class="bi bi-person-workspace fs-2 text-primary-dark mb-2 d-block"></i>
+                <div class="fw-bold text-primary-dark">Candidate</div>
+                <small class="text-muted">Upload &amp; analyse my resume</small>
+              </div>
+            </label>
+          </div>
+          <div class="col-6">
+            <label class="role-label w-100 h-100" style="cursor:pointer;">
+              <input type="radio" name="role" value="admin" id="roleAdmin" class="d-none role-radio"/>
+              <div class="card border-2 p-3 text-center h-100 role-card-opt" id="cardAdmin"
+                   style="border-color:#FFCCBC !important; border-radius:14px !important; transition:all .2s;">
+                <i class="bi bi-briefcase-fill fs-2 text-accent-dark mb-2 d-block"></i>
+                <div class="fw-bold text-accent-dark">HR Executive</div>
+                <small class="text-muted">Review &amp; rank candidates</small>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" name="username" class="form-control" placeholder="Enter username" required minlength="3"/>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" name="email" class="form-control" placeholder="Enter email" required/>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" name="password" id="passwordField" class="form-control" placeholder="Enter password" required minlength="6"/>
+            <button class="btn btn-outline-secondary" type="button" onclick="togglePwd()">
+              <i class="bi bi-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary-custom btn-lg" id="submitBtn">
+            <i class="bi bi-person-check me-2"></i>Register as Candidate
+          </button>
+        </div>
+      </form>
+
+      <hr class="my-4"/>
+      <p class="text-center mb-0 text-muted">
+        Already have an account?
+        <a href="{{ url_for('auth.login') }}" class="text-primary-dark fw-semibold">Login here</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+const urlRole = new URLSearchParams(window.location.search).get('role');
+if (urlRole === 'admin') { document.getElementById('roleAdmin').checked = true; updateCards('admin'); }
+
+document.querySelectorAll('.role-radio').forEach(function(radio) {
+  radio.addEventListener('change', function() { updateCards(this.value); });
+});
+
+function updateCards(role) {
+  const cc = document.getElementById('cardCandidate');
+  const ca = document.getElementById('cardAdmin');
+  const btn = document.getElementById('submitBtn');
+  if (role === 'candidate') {
+    cc.style.background = '#E8F5E9'; cc.style.borderWidth = '3px';
+    ca.style.background = '';       ca.style.borderWidth = '2px';
+    btn.className = 'btn btn-primary-custom btn-lg';
+    btn.innerHTML = '<i class="bi bi-person-check me-2"></i>Register as Candidate';
+  } else {
+    ca.style.background = '#FBE9E7'; ca.style.borderWidth = '3px';
+    cc.style.background = '';        cc.style.borderWidth = '2px';
+    btn.className = 'btn btn-accent-custom btn-lg';
+    btn.innerHTML = '<i class="bi bi-briefcase me-2"></i>Register as HR Executive';
+  }
+}
+
+function togglePwd() {
+  const f = document.getElementById('passwordField');
+  const i = document.getElementById('eyeIcon');
+  f.type = f.type === 'password' ? 'text' : 'password';
+  i.className = f.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+}
+</script>
+{% endblock %}

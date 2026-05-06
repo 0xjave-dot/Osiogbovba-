@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Create Job — Intelligent Resume Parser{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <a href="{{ url_for('admin.jobs') }}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <div>
+        <h2 class="fw-bold text-primary-dark mb-0"><i class="bi bi-plus-circle me-2"></i>Create New Job</h2>
+        <p class="text-muted mb-0 small">Define a job role for candidate matching.</p>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+      <form method="POST" action="{{ url_for('admin.create_job') }}">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Job Title</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-briefcase"></i></span>
+            <input type="text" name="title" class="form-control"
+                   placeholder="e.g. Software Engineer, Data Analyst" required/>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Job Description</label>
+          <textarea name="description" class="form-control" rows="5"
+                    placeholder="Describe the role, responsibilities, and requirements..." required></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Required Skills</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-tools"></i></span>
+            <input type="text" name="required_skills" class="form-control"
+                   placeholder="Python, Flask, SQL, Machine Learning, REST API (comma-separated)" required/>
+          </div>
+          <small class="text-muted">Separate skills with commas. These are used for skill-match scoring.</small>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary-custom">
+            <i class="bi bi-check-lg me-1"></i>Create Job
+          </button>
+          <a href="{{ url_for('admin.jobs') }}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

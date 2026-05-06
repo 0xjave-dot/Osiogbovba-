@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Job Management — Intelligent Resume Parser{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+  <div>
+    <h2 class="fw-bold text-primary-dark"><i class="bi bi-briefcase me-2"></i>Job Management</h2>
+    <p class="text-muted mb-0">Create and manage job roles for candidate matching.</p>
+  </div>
+  <a href="{{ url_for('admin.create_job') }}" class="btn btn-primary-custom">
+    <i class="bi bi-plus-lg me-1"></i>Create New Job
+  </a>
+</div>
+
+{% if jobs %}
+<div class="row g-3">
+  {% for job in jobs %}
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h5 class="fw-bold text-primary-dark mb-1">{{ job.title }}</h5>
+            <small class="text-muted">Created {{ job.created_at.strftime('%b %d, %Y') }}</small>
+          </div>
+          <span class="badge {{ 'bg-success' if job.is_active else 'bg-secondary' }}">
+            {{ 'Active' if job.is_active else 'Inactive' }}
+          </span>
+        </div>
+
+        <p class="text-dark mt-3 mb-3" style="font-size:0.93rem;">{{ job.description | truncate(150) }}</p>
+
+        {% set skills_list = job.required_skills | fromjson if job.required_skills else [] %}
+        {% if skills_list %}
+        <div class="mb-3">
+          <small class="text-muted fw-semibold">Required Skills:</small>
+          <div class="d-flex flex-wrap gap-1 mt-1">
+            {% for skill in skills_list[:8] %}
+              <span class="badge bg-light text-primary-dark border">{{ skill }}</span>
+            {% endfor %}
+            {% if skills_list | length > 8 %}
+              <span class="badge bg-light text-muted border">+{{ skills_list | length - 8 }} more</span>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="d-flex gap-2 mt-3">
+          <a href="{{ url_for('admin.toggle_job', job_id=job.id) }}"
+             class="btn btn-sm btn-outline-{{ 'warning' if job.is_active else 'success' }}">
+            <i class="bi bi-{{ 'pause' if job.is_active else 'play' }} me-1"></i>
+            {{ 'Deactivate' if job.is_active else 'Activate' }}
+          </a>
+          <form method="POST" action="{{ url_for('admin.delete_job', job_id=job.id) }}"
+                onsubmit="return confirm('Delete this job permanently?');" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-danger">
+              <i class="bi bi-trash me-1"></i>Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="text-center py-5 text-muted">
+    <i class="bi bi-briefcase display-3 mb-3 d-block"></i>
+    <p>No jobs created yet. Create your first job to enable candidate matching.</p>
+    <a href="{{ url_for('admin.create_job') }}" class="btn btn-primary-custom">
+      <i class="bi bi-plus-lg me-1"></i>Create Job
+    </a>
+  </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Upload Resume — Intelligent Resume Parser{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="page-header mb-4">
+      <h2 class="fw-bold text-primary-dark"><i class="bi bi-cloud-upload me-2"></i>Upload Your Resume</h2>
+      <p class="text-muted">Upload your resume in PDF or DOCX format. Our AI will analyse it instantly.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+      <form method="POST" action="{{ url_for('candidate.upload') }}" enctype="multipart/form-data" id="uploadForm">
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Select Job Role (Optional)</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-briefcase"></i></span>
+            <select name="job_id" class="form-select">
+              <option value="">— General Analysis (No specific job) —</option>
+              {% for job in jobs %}
+                <option value="{{ job.id }}">{{ job.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <small class="text-muted">Selecting a job enables skill-match scoring against that role.</small>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Resume File</label>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" name="resume" id="resumeInput" accept=".pdf,.docx" required class="upload-input"/>
+            <div class="upload-zone-content text-center py-5" id="uploadPlaceholder">
+              <i class="bi bi-file-earmark-arrow-up display-4 text-primary-dark mb-3 d-block"></i>
+              <p class="fw-semibold mb-1">Drag &amp; drop your resume here</p>
+              <p class="text-muted small mb-3">or click to browse</p>
+              <span class="badge bg-light text-muted border">PDF</span>
+              <span class="badge bg-light text-muted border ms-1">DOCX</span>
+              <span class="badge bg-light text-muted border ms-1">Max 16MB</span>
+            </div>
+            <div class="upload-zone-preview d-none text-center py-4" id="filePreview">
+              <i class="bi bi-file-earmark-check-fill display-4 text-success mb-3 d-block"></i>
+              <p class="fw-semibold mb-1" id="fileName"></p>
+              <p class="text-muted small" id="fileSize"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary-custom btn-lg" id="submitBtn">
+            <i class="bi bi-cpu me-2"></i>Analyse Resume with AI
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 mt-4 bg-light-custom">
+      <h6 class="fw-bold text-primary-dark mb-3"><i class="bi bi-lightbulb me-2"></i>Tips for Best Results</h6>
+      <ul class="list-unstyled mb-0">
+        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Use a clear, well-structured resume format</li>
+        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Include your contact information prominently</li>
+        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>List your skills explicitly in a dedicated section</li>
+        <li><i class="bi bi-check-circle text-success me-2"></i>Include education history and certifications</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_js %}
+<script>
+const input = document.getElementById('resumeInput');
+const zone = document.getElementById('uploadZone');
+const placeholder = document.getElementById('uploadPlaceholder');
+const preview = document.getElementById('filePreview');
+const nameEl = document.getElementById('fileName');
+const sizeEl = document.getElementById('fileSize');
+const submitBtn = document.getElementById('submitBtn');
+
+function showFile(file) {
+  if (!file) return;
+  nameEl.textContent = file.name;
+  sizeEl.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+  placeholder.classList.add('d-none');
+  preview.classList.remove('d-none');
+}
+
+input.addEventListener('change', () => showFile(input.files[0]));
+zone.addEventListener('click', () => input.click());
+zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+zone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  zone.classList.remove('drag-over');
+  const files = e.dataTransfer.files;
+  if (files.length) { input.files = files; showFile(files[0]); }
+});
+
+document.getElementById('uploadForm').addEventListener('submit', function() {
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analysing Resume...';
+});
+</script>
+{% endblock %}
